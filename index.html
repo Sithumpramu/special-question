@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Quick Question ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when the button moves */
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.1);
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* This keeps them separate initially */
+            min-height: 60px;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 1;
+        }
+        #noBtn {
+            background-color: #8a8a8a;
+            color: white;
+            position: relative; /* Starts in the flex flow */
+            transition: left 0.1s ease, top 0.1s ease; /* Makes it "jumpy" but smooth */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Do you love me Charm? 💖</h1>
+        <div class="btn-group">
+            <button id="yesBtn">Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+
+        const moveButton = () => {
+            // Switch to absolute positioning the moment she interacts with it
+            noBtn.style.position = 'absolute';
+            
+            // Calculate random positions within the viewport
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        };
+
+        // Listen for both desktop mouse and mobile touch
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents accidental clicking on mobile
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Love you too baby! 😘";
+            noBtn.style.display = 'none';
+            yesBtn.innerHTML = "❤️";
+            document.body.style.backgroundColor = "#ffccd5";
+        });
+    </script>
+</body>
+</html>
